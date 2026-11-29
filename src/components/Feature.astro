@@ -21,13 +21,11 @@ const { title, eyebrow, reverse = false } = Astro.props
         reverse && "lg:order-2",
       ]}
     >
-      {
-        eyebrow && (
-          <p class="text-sm font-medium uppercase tracking-widest text-accent">
-            {eyebrow}
-          </p>
-        )
-      }
+      {eyebrow && <p
+        class="text-sm font-medium uppercase tracking-widest text-accent"
+      >
+        {eyebrow}
+      </p>}
       <h2 class="mt-1 text-3xl font-bold text-heading">{title}</h2>
       <div
         class="mt-5 space-y-4 text-lg leading-relaxed [&_strong]:font-semibold [&_strong]:text-heading"

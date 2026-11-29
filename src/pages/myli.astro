@@ -113,16 +113,16 @@ const practices = [
         <dl
           class="divide-y divide-line rounded-xl border border-line bg-card px-6"
         >
-          {
-            facts.map(({ term, detail }) => (
-              <div class="grid grid-cols-3 gap-4 py-4">
-                <dt class="text-sm font-medium uppercase tracking-wider text-accent">
-                  {term}
-                </dt>
-                <dd class="col-span-2 text-heading">{detail}</dd>
-              </div>
-            ))
-          }
+          {facts.map(({ term, detail }) => <div
+            class="grid grid-cols-3 gap-4 py-4"
+          >
+            <dt
+              class="text-sm font-medium uppercase tracking-wider text-accent"
+            >
+              {term}
+            </dt>
+            <dd class="col-span-2 text-heading">{detail}</dd>
+          </div>)}
         </dl>
       </aside>
     </div>
@@ -136,9 +136,10 @@ const practices = [
       read it so you can correct it.
     </p>
     <p>
-      That structure is what the rest is built on: <strong>scaling</strong> to any
-      serving size, shown as readable fractions, <strong>US or metric</strong> units,
-      prep, cook and total times, allergens, and nutrition per serving.
+      That structure is what the rest is built on: <strong>scaling</strong> to
+      any serving size, shown as readable fractions,
+      <strong>US or metric</strong> units, prep, cook and total times,
+      allergens, and nutrition per serving.
     </p>
     <Fragment slot="media">
       <Screenshot
@@ -159,11 +160,9 @@ const practices = [
   <Feature eyebrow="Search" title="Find it, even misspelled" reverse>
     <p>
       Search is typo-tolerant full-text search, backed by Meilisearch. Narrow it
-      by
-      <strong>ingredients</strong>, cuisine, meal, diet, difficulty and total
-      time, leave out
-      <strong>allergens</strong>, and sort by rating, recency or time. Every
-      filter shows how many recipes it would leave.
+      by <strong>ingredients</strong>, cuisine, meal, diet, difficulty and total
+      time, leave out <strong>allergens</strong>, and sort by rating, recency or
+      time. Every filter shows how many recipes it would leave.
     </p>
     <p>
       The whole search lives in the address, so a search can be bookmarked or
@@ -182,11 +181,9 @@ const practices = [
   <Feature eyebrow="Grocery lists" title="One list for the week's shopping">
     <p>
       Gather recipes into a collection, like <em>Weeknight dinners</em>, and
-      myli adds up their ingredients into a single grocery list: <strong
-        >scaled</strong
-      > to the servings chosen for each recipe, with <strong
-        >units converted</strong
-      > and <strong>duplicates merged</strong>.
+      myli adds up their ingredients into a single grocery list:
+      <strong>scaled</strong> to the servings chosen for each recipe, with
+      <strong>units converted</strong> and <strong>duplicates merged</strong>.
     </p>
     <p>Tick items off in the store, or print it.</p>
     <Fragment slot="media">
@@ -202,8 +199,8 @@ const practices = [
   <Feature eyebrow="Cook mode" title="Made for the kitchen" reverse>
     <p>
       Cook mode shows the whole recipe in large type, with the same servings and
-      units controls, and keeps the phone's <strong>screen awake</strong> while it's
-      open, so it doesn't lock halfway through.
+      units controls, and keeps the phone's <strong>screen awake</strong> while
+      it's open, so it doesn't lock halfway through.
     </p>
     <p>
       Light and dark themes follow the device's setting or your own choice, and
@@ -223,17 +220,16 @@ const practices = [
   <Feature eyebrow="Collaboration" title="Built for more than one cook">
     <p>
       Changes start as <strong>drafts</strong>. Publishing one records a new
-      <strong>revision</strong> with a note on what changed, and any two revisions
-      can be compared side by side, or an older one restored. If two people edit
-      the same recipe at once, myli catches it instead of letting one overwrite the
-      other.
+      <strong>revision</strong> with a note on what changed, and any two
+      revisions can be compared side by side, or an older one restored. If two
+      people edit the same recipe at once, myli catches it instead of letting
+      one overwrite the other.
     </p>
     <p>
       Recipes collect <strong>comments</strong> and <strong>ratings</strong>,
-      everyone can keep
-      <strong>private notes</strong>, and the home page and Activity page show
-      what the rest of the household has been adding and changing. Deleted
-      recipes wait in a trash for 30 days.
+      everyone can keep <strong>private notes</strong>, and the home page and
+      Activity page show what the rest of the household has been adding and
+      changing. Deleted recipes wait in a trash for 30 days.
     </p>
     <Fragment slot="media">
       <Screenshot
@@ -267,9 +263,9 @@ const practices = [
     </p>
     <p>
       Recipes export as JSON or schema.org JSON-LD, admins can export the whole
-      instance as one archive, and a <strong>nightly backup</strong> of the database
-      and photos restores with a single command. Photos stay on the server's disk,
-      or in any S3-compatible bucket.
+      instance as one archive, and a <strong>nightly backup</strong> of the
+      database and photos restores with a single command. Photos stay on the
+      server's disk, or in any S3-compatible bucket.
     </p>
     <Fragment slot="media">
       <Screenshot
@@ -283,11 +279,10 @@ const practices = [
 
   <Feature eyebrow="Accounts" title="Invite-only, with roles">
     <p>
-      Accounts are by invitation, with <strong>admin</strong>, <strong
-        >editor</strong
-      > and
-      <strong>viewer</strong> roles. Each recipe is private, shared with the whole
-      household, or shared through a read-only public link anyone can open.
+      Accounts are by invitation, with <strong>admin</strong>,
+      <strong>editor</strong> and <strong>viewer</strong> roles. Each recipe is
+      private, shared with the whole household, or shared through a read-only
+      public link anyone can open.
     </p>
     <p>
       People verify their email address, reset forgotten passwords and choose a
@@ -323,14 +318,12 @@ const practices = [
       </div>
 
       <div class="mt-14 grid gap-6 md:grid-cols-2">
-        {
-          decisions.map(({ title, body }) => (
-            <div class="rounded-xl border border-band-heading/10 bg-band-heading/5 p-6">
-              <h3 class="text-xl font-semibold text-band-heading">{title}</h3>
-              <p class="mt-3 leading-relaxed">{body}</p>
-            </div>
-          ))
-        }
+        {decisions.map(({ title, body }) => <div
+          class="rounded-xl border border-band-heading/10 bg-band-heading/5 p-6"
+        >
+          <h3 class="text-xl font-semibold text-band-heading">{title}</h3>
+          <p class="mt-3 leading-relaxed">{body}</p>
+        </div>)}
       </div>
 
       <div class="mt-16 grid items-start gap-12 lg:grid-cols-12">
@@ -339,14 +332,12 @@ const practices = [
           <dl
             class="mt-6 divide-y divide-band-heading/10 border-y border-band-heading/10"
           >
-            {
-              stack.map(({ layer, tech }) => (
-                <div class="grid grid-cols-3 gap-4 py-3">
-                  <dt class="font-medium text-highlight">{layer}</dt>
-                  <dd class="col-span-2">{tech}</dd>
-                </div>
-              ))
-            }
+            {stack.map(({ layer, tech }) => <div
+              class="grid grid-cols-3 gap-4 py-3"
+            >
+              <dt class="font-medium text-highlight">{layer}</dt>
+              <dd class="col-span-2">{tech}</dd>
+            </div>)}
           </dl>
         </div>
         <div class="lg:col-span-7">
@@ -370,24 +361,20 @@ const practices = [
       How it's made
     </h2>
     <div class="mt-10 grid gap-6 md:grid-cols-2">
-      {
-        practices.map(({ title, body, link }) => (
-          <div class="flex flex-col rounded-xl border border-line bg-card p-6">
-            <h3 class="text-xl font-semibold text-heading">{title}</h3>
-            <p class="mt-3 leading-relaxed">{body}</p>
-            {link && (
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="mt-auto pt-4 font-semibold text-accent hover:text-heading"
-              >
-                {link.text} <span aria-hidden="true">&rarr;</span>
-              </a>
-            )}
-          </div>
-        ))
-      }
+      {practices.map(({ title, body, link }) => <div
+        class="flex flex-col rounded-xl border border-line bg-card p-6"
+      >
+        <h3 class="text-xl font-semibold text-heading">{title}</h3>
+        <p class="mt-3 leading-relaxed">{body}</p>
+        {link && <a
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-auto pt-4 font-semibold text-accent hover:text-heading"
+        >
+          {link.text} <span aria-hidden="true">&rarr;</span>
+        </a>}
+      </div>)}
     </div>
   </section>
 </ProjectLayout>

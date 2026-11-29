@@ -17,22 +17,18 @@ const links = [
       >jdoiron<span class="text-highlight">.me</span></a
     >
     <ul class="-mx-2 flex list-none flex-row">
-      {
-        links.map(({ label, href, external }) => (
-          <li>
-            <a
-              class="px-2 py-2 hover:text-band-heading"
-              href={href}
-              {...(external && {
-                target: "_blank",
-                rel: "noopener noreferrer",
-              })}
-            >
-              {label}
-            </a>
-          </li>
-        ))
-      }
+      {links.map(({ label, href, external }) => <li>
+        <a
+          class="px-2 py-2 hover:text-band-heading"
+          href={href}
+          {...(external && {
+            target: "_blank",
+            rel: "noopener noreferrer",
+          })}
+        >
+          {label}
+        </a>
+      </li>)}
     </ul>
   </div>
 </nav>

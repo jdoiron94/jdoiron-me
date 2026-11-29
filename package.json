@@ -2,7 +2,7 @@
   "name": "jdoiron-me",
   "type": "module",
   "version": "2.0.0",
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.22.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -12,14 +12,14 @@
     "prettier:fix": "prettier . --write"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.1.7",
-    "astro": "^5.13.5",
-    "sharp": "^0.33.5",
-    "tailwindcss": "^4.1.7",
-    "tailwindcss-animated": "^2.0.0"
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^4.3.5",
+    "tailwindcss-animated": "^2.1.0"
   },
   "devDependencies": {
-    "prettier": "3.5.3",
-    "prettier-plugin-astro": "0.14.1"
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2"
   }
 }

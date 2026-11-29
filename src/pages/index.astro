@@ -15,8 +15,8 @@ import Layout from "@/layouts/Layout.astro"
       <p
         class="mt-6 max-w-3xl text-xl leading-relaxed tracking-wide animate-fade animate-duration-2000 animate-ease-in animate-delay-500 motion-reduce:animate-none md:text-2xl"
       >
-        I'm a <span class="text-highlight">senior software engineer</span>
-        who enjoys building systems, most recently at
+        I'm a <span class="text-highlight">senior software engineer</span> who
+        enjoys building systems, most recently at
         <span class="text-highlight">TechnologyAdvice</span>. Here's what I've
         been building lately.
       </p>
@@ -27,13 +27,9 @@ import Layout from "@/layouts/Layout.astro"
     <div class="mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-24">
       <h2 class="text-4xl font-bold text-heading">Projects</h2>
       <ul class="mt-10 list-none space-y-10 p-0">
-        {
-          projects.map((project) => (
-            <li>
-              <ProjectCard project={project} />
-            </li>
-          ))
-        }
+        {projects.map((project) => <li>
+          <ProjectCard project={project} />
+        </li>)}
       </ul>
     </div>
   </section>
@@ -47,14 +43,16 @@ import Layout from "@/layouts/Layout.astro"
           class="font-semibold text-accent hover:text-heading"
           href="https://www.linkedin.com/in/jdoiron94/"
           target="_blank"
-          rel="noopener noreferrer">LinkedIn</a
+          rel="noopener noreferrer"
+          >LinkedIn</a
         >
         or
         <a
           class="font-semibold text-accent hover:text-heading"
           href="https://github.com/jdoiron94"
           target="_blank"
-          rel="noopener noreferrer">GitHub</a
+          rel="noopener noreferrer"
+          >GitHub</a
         >.
       </p>
     </div>

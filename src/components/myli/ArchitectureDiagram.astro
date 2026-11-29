@@ -80,68 +80,58 @@ const edges = [
       </marker>
     </defs>
 
-    {
-      edges.map(({ d, accent, label }) => (
-        <g>
-          <path
-            d={d}
-            fill="none"
-            stroke-width="1.5"
-            stroke-dasharray={accent ? "5 4" : undefined}
-            marker-end={`url(#myli-arch-arrow${accent ? "-accent" : ""})`}
-            class={accent ? "stroke-highlight" : "stroke-current"}
-          />
-          {label && (
-            <text
-              x={label.x}
-              y={label.y}
-              text-anchor={label.anchor ?? "middle"}
-              font-size="12"
-              class={accent ? "fill-highlight" : "fill-current"}
-            >
-              {label.text}
-            </text>
-          )}
-        </g>
-      ))
-    }
+    {edges.map(({ d, accent, label }) => <g>
+      <path
+        d={d}
+        fill="none"
+        stroke-width="1.5"
+        stroke-dasharray={accent ? "5 4" : undefined}
+        marker-end={`url(#myli-arch-arrow${accent ? "-accent" : ""})`}
+        class={accent ? "stroke-highlight" : "stroke-current"}
+      />
+      {label && <text
+        x={label.x}
+        y={label.y}
+        text-anchor={label.anchor ?? "middle"}
+        font-size="12"
+        class={accent ? "fill-highlight" : "fill-current"}
+      >
+        {label.text}
+      </text>}
+    </g>)}
 
-    {
-      nodes.map(({ x, y, title, sub, accent }) => (
-        <g>
-          <rect
-            x={x}
-            y={y}
-            width={W}
-            height={H}
-            rx="10"
-            stroke-width={accent ? 2 : 1}
-            class:list={[
-              "fill-band-heading/5",
-              accent ? "stroke-highlight" : "stroke-band-body/40",
-            ]}
-          />
-          <text
-            x={x + W / 2}
-            y={y + 24}
-            text-anchor="middle"
-            font-size="15"
-            font-weight="600"
-            class="fill-band-heading"
-          >
-            {title}
-          </text>
-          <text
-            x={x + W / 2}
-            y={y + 43}
-            text-anchor="middle"
-            font-size="12"
-            class:list={[accent ? "fill-highlight" : "fill-band-body"]}
-          >
-            {sub}
-          </text>
-        </g>
-      ))
-    }
+    {nodes.map(({ x, y, title, sub, accent }) => <g>
+      <rect
+        x={x}
+        y={y}
+        width={W}
+        height={H}
+        rx="10"
+        stroke-width={accent ? 2 : 1}
+        class:list={[
+          "fill-band-heading/5",
+          accent ? "stroke-highlight" : "stroke-band-body/40",
+        ]}
+      />
+      <text
+        x={x + W / 2}
+        y={y + 24}
+        text-anchor="middle"
+        font-size="15"
+        font-weight="600"
+        class="fill-band-heading"
+      >
+        {title}
+      </text>
+      <text
+        x={x + W / 2}
+        y={y + 43}
+        text-anchor="middle"
+        font-size="12"
+        class:list={[accent ? "fill-highlight" : "fill-band-body"]}
+      >
+        {sub}
+      </text>
+    </g>)}
   </svg>
 </div>

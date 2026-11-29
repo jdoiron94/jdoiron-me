@@ -21,15 +21,13 @@ const darkCover = project.coverDark
 >
   <div class="bg-pane p-4 sm:p-6 md:col-span-3">
     <picture>
-      {
-        darkCover && (
-          <source
-            media="(prefers-color-scheme: dark)"
-            srcset={darkCover.srcSet.attribute}
-            sizes={sizes}
-          />
-        )
-      }
+      {darkCover && (
+        <source
+          media="(prefers-color-scheme: dark)"
+          srcset={darkCover.srcSet.attribute}
+          sizes={sizes}
+        />
+      )}
       <Image
         src={project.cover}
         alt=""
