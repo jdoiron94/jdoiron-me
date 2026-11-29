@@ -1,52 +1,40 @@
-# Astro Starter Kit: Basics
+# jdoiron.me
 
-```sh
-npm create astro@latest -- --template basics
-```
+My personal site: a small showcase of projects I've built, each with a page of its own. It's a static site built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com).
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+## Commands
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Run these from the root of the project:
 
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
+| Command         | Action                                                 |
+| :-------------- | :----------------------------------------------------- |
+| `pnpm install`  | Installs dependencies                                  |
+| `pnpm dev`      | Starts the dev server at `localhost:4321`              |
+| `pnpm build`    | Builds the site into `./dist/`                         |
+| `pnpm preview`  | Serves the build locally, to check it before deploying |
+| `pnpm prettier` | Checks formatting (`pnpm prettier:fix` fixes it)       |
 
-## 🚀 Project Structure
+Dependencies are managed with [pnpm](https://pnpm.io). `pnpm-workspace.yaml` sets `minimumReleaseAge`, so pnpm only installs package versions that have been published for at least 7 days.
 
-Inside of your Astro project, you'll see the following folders and files:
+## How it's laid out
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── assets/projects/<slug>/   screenshots, optimized at build time
+├── components/               Nav, Footer, ProjectCard, Screenshot, Feature, Tags
+├── data/projects.ts          every project, in the order the home page lists them
+├── layouts/
+│   ├── Layout.astro          the page shell: nav, footer, title and description
+│   └── ProjectLayout.astro   a project's page: header, cover screenshot, links back
+└── pages/
+    ├── index.astro           the intro and the list of projects
+    └── myli.astro            myli's page, at /myli
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+### Adding a project
 
-## 🧞 Commands
+1. Put its screenshots in `src/assets/projects/<slug>/`.
+2. Add it to `projects` in `src/data/projects.ts`, with a cover screenshot and its alt text. The home page lists it from there.
+3. Write `src/pages/<slug>.astro`, wrapped in `<ProjectLayout slug="<slug>">`, which adds the header and cover. `Feature` lays out a section of text beside its screenshots, and `Screenshot` serves an image at the sizes it's shown at and links to the full-size original.
 
-All commands are run from the root of the project, from a terminal:
-
-| Command             | Action                                           |
-| :------------------ | :----------------------------------------------- |
-| `pnpm install`      | Installs dependencies                            |
-| `pnpm dev`          | Starts local dev server at `localhost:4321`      |
-| `pnpm build`        | Build your production site to `./dist/`          |
-| `pnpm preview`      | Preview your build locally, before deploying     |
-| `pnpm astro ...`    | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro --help` | Get help using the Astro CLI                     |
-
-Dependencies are managed with [pnpm](https://pnpm.io). `pnpm-workspace.yaml`
-sets `minimumReleaseAge` so pnpm only installs package versions that have been
-published for at least 7 days.
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Screenshots are PNGs in the repository. Astro turns them into WebP at the widths each page needs when it builds, so they can be captured at full size. `Screenshot` takes a `dark` image too, shown when the visitor's system is in dark mode.

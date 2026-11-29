@@ -1,0 +1,42 @@
+---
+/**
+ * One feature of a project, on its page: the text in the default slot, and screenshots in the
+ * `media` slot beside it (below it on narrow screens).
+ */
+interface Props {
+  title: string
+  eyebrow?: string
+  /** Puts the screenshots on the left. */
+  reverse?: boolean
+}
+
+const { title, eyebrow, reverse = false } = Astro.props
+---
+
+<section class="mx-auto max-w-6xl px-6 py-14 md:px-10 md:py-20">
+  <div class="grid gap-10 lg:grid-cols-12 lg:gap-14">
+    <div
+      class:list={[
+        "lg:col-span-5 lg:self-start lg:sticky lg:top-8",
+        reverse && "lg:order-2",
+      ]}
+    >
+      {
+        eyebrow && (
+          <p class="text-sm font-medium uppercase tracking-widest text-teal dark:text-purple">
+            {eyebrow}
+          </p>
+        )
+      }
+      <h2 class="mt-1 text-3xl font-bold text-blue dark:text-white">{title}</h2>
+      <div
+        class="mt-5 space-y-4 text-lg leading-relaxed [&_strong]:font-semibold [&_strong]:text-blue dark:[&_strong]:text-white"
+      >
+        <slot />
+      </div>
+    </div>
+    <div class:list={["space-y-10 lg:col-span-7", reverse && "lg:order-1"]}>
+      <slot name="media" />
+    </div>
+  </div>
+</section>

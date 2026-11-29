@@ -1,0 +1,91 @@
+---
+import Screenshot from "@/components/Screenshot.astro"
+import Tags from "@/components/Tags.astro"
+import { projectBySlug } from "@/data/projects"
+import Layout from "@/layouts/Layout.astro"
+
+interface Props {
+  /** The project's slug in `src/data/projects.ts`. */
+  slug: string
+}
+
+const project = projectBySlug(Astro.props.slug)
+---
+
+<Layout
+  title={`${project.name}: ${project.tagline.replace(/\.$/, "")} · Jacob Doiron`}
+  description={project.summary}
+>
+  <section class="bg-blue text-light-blue dark:bg-black dark:text-gray">
+    <div class="mx-auto max-w-6xl px-6 pb-36 pt-10 md:px-10 md:pb-56">
+      <a
+        href="/#projects"
+        class="text-turqoise hover:text-white dark:text-purple dark:hover:text-white"
+        ><span aria-hidden="true">&larr;</span> All projects</a
+      >
+      <p
+        class="mt-12 text-sm font-medium uppercase tracking-widest text-turqoise dark:text-purple"
+      >
+        Project · {project.year}
+      </p>
+      <h1
+        class="mt-2 text-5xl font-bold text-white animate-fade animate-duration-1000 motion-reduce:animate-none md:text-7xl"
+      >
+        {project.name}
+      </h1>
+      <p class="mt-4 max-w-2xl text-xl leading-relaxed md:text-2xl">
+        {project.tagline}
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        {
+          project.source && (
+            <a
+              href={project.source}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-md bg-turqoise px-5 py-2.5 font-semibold text-blue hover:bg-white dark:bg-violet-600 dark:text-white dark:hover:bg-violet-500"
+            >
+              Source on GitHub
+            </a>
+          )
+        }
+        <Tags tags={project.tags} on="dark" />
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto -mt-28 max-w-6xl px-6 md:-mt-44 md:px-10">
+    <Screenshot
+      src={project.cover}
+      dark={project.coverDark}
+      alt={project.coverAlt}
+      loading="eager"
+    />
+  </div>
+
+  <slot />
+
+  <section class="border-t border-black/5 dark:border-white/10">
+    <div
+      class="mx-auto flex max-w-6xl flex-col items-start gap-6 px-6 py-16 md:flex-row md:items-center md:justify-between md:px-10"
+    >
+      <a
+        href="/#projects"
+        class="font-semibold text-teal hover:text-blue dark:text-purple dark:hover:text-white"
+        ><span aria-hidden="true">&larr;</span> All projects</a
+      >
+      {
+        project.source && (
+          <a
+            href={project.source}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-md bg-blue px-5 py-2.5 font-semibold text-white hover:bg-deep-blue dark:bg-violet-600 dark:hover:bg-violet-500"
+          >
+            Read the source on GitHub
+          </a>
+        )
+      }
+    </div>
+  </section>
+</Layout>

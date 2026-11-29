@@ -1,0 +1,67 @@
+---
+import type { ImageMetadata } from "astro"
+import { getImage, Image } from "astro:assets"
+
+interface Props {
+  src: ImageMetadata
+  alt: string
+  caption?: string
+  /** The same view in a dark theme, shown when the visitor's system is dark. */
+  dark?: ImageMetadata
+  /** How wide the image shows, for the browser to pick a size (the `sizes` attribute). */
+  sizes?: string
+  loading?: "eager" | "lazy"
+  class?: string
+}
+
+const {
+  src,
+  alt,
+  caption,
+  dark,
+  sizes = "(min-width: 1152px) 1088px, 100vw",
+  loading = "lazy",
+  class: className,
+} = Astro.props
+
+const widths = [
+  ...new Set([480, 800, 1280, src.width].filter((width) => width <= src.width)),
+]
+const darkImage = dark
+  ? await getImage({ src: dark, widths, sizes, format: "webp" })
+  : undefined
+---
+
+<figure class={className}>
+  <a
+    href={src.src}
+    class="block overflow-hidden rounded-lg border border-black/10 bg-surface shadow-xl shadow-blue/10 transition hover:border-black/20 dark:border-white/15 dark:bg-black dark:shadow-none dark:hover:border-white/30"
+  >
+    <picture>
+      {
+        darkImage && (
+          <source
+            media="(prefers-color-scheme: dark)"
+            srcset={darkImage.srcSet.attribute}
+            sizes={sizes}
+          />
+        )
+      }
+      <Image
+        src={src}
+        alt={alt}
+        widths={widths}
+        sizes={sizes}
+        loading={loading}
+        class="block h-auto w-full"
+      />
+    </picture>
+  </a>
+  {
+    caption && (
+      <figcaption class="mt-3 text-sm leading-relaxed text-light-black/70 dark:text-gray">
+        {caption}
+      </figcaption>
+    )
+  }
+</figure>

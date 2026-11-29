@@ -1,0 +1,156 @@
+---
+/**
+ * myli's architecture, after the diagram in its README. Drawn for a dark background: the
+ * "How it's built" section of its page.
+ */
+const W = 150
+const H = 56
+const nodes = [
+  { x: 10, y: 150, title: "Browser", sub: "phone or desktop" },
+  { x: 230, y: 150, title: "Caddy", sub: "HTTPS, local CA" },
+  { x: 450, y: 20, title: "Vue app", sub: "static files" },
+  { x: 450, y: 150, title: "Hono API", sub: "Node, TypeScript" },
+  { x: 450, y: 280, title: "Photos", sub: "disk or S3" },
+  { x: 670, y: 150, title: "SQLite", sub: "source of truth", accent: true },
+  { x: 670, y: 280, title: "Job worker", sub: "same container" },
+  { x: 890, y: 20, title: "Meilisearch", sub: "derived index" },
+  { x: 890, y: 280, title: "SMTP", sub: "email" },
+]
+const edges = [
+  { d: "M162,178 H226", label: { x: 194, y: 170, text: "HTTPS" } },
+  { d: "M305,148 V48 H446", label: { x: 375, y: 40, text: "static files" } },
+  { d: "M382,178 H446", label: { x: 414, y: 170, text: "/api" } },
+  { d: "M525,208 V276" },
+  { d: "M602,178 H666" },
+  {
+    d: "M602,162 H635 V48 H886",
+    label: { x: 760, y: 40, text: "search queries" },
+  },
+  {
+    d: "M745,208 V276",
+    accent: true,
+    label: { x: 755, y: 247, text: "outbox jobs", anchor: "start" },
+  },
+  {
+    d: "M822,296 H855 V62 H886",
+    label: { x: 865, y: 190, text: "index updates", anchor: "start" },
+  },
+  { d: "M822,320 H886" },
+]
+---
+
+<div class="overflow-x-auto">
+  <svg
+    viewBox="0 0 1050 356"
+    class="h-auto w-full min-w-[720px] text-light-blue dark:text-gray-500"
+    role="img"
+    aria-labelledby="myli-arch-title myli-arch-desc"
+  >
+    <title id="myli-arch-title">How myli fits together</title>
+    <desc id="myli-arch-desc">
+      The browser reaches Caddy over HTTPS. Caddy serves the Vue app's static
+      files and sends /api to the Hono API. The API keeps photos on disk or in
+      S3, reads and writes SQLite, the source of truth, and sends search queries
+      to Meilisearch. Changes in SQLite queue outbox jobs for a job worker in
+      the same container, which sends index updates to Meilisearch and email
+      through SMTP.
+    </desc>
+    <defs>
+      <marker
+        id="myli-arch-arrow"
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="7"
+        markerHeight="7"
+        orient="auto-start-reverse"
+      >
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
+      </marker>
+      <marker
+        id="myli-arch-arrow-accent"
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="7"
+        markerHeight="7"
+        orient="auto-start-reverse"
+      >
+        <path d="M0,0 L10,5 L0,10 z" class="fill-turqoise dark:fill-purple"
+        ></path>
+      </marker>
+    </defs>
+
+    {
+      edges.map(({ d, accent, label }) => (
+        <g>
+          <path
+            d={d}
+            fill="none"
+            stroke-width="1.5"
+            stroke-dasharray={accent ? "5 4" : undefined}
+            marker-end={`url(#myli-arch-arrow${accent ? "-accent" : ""})`}
+            class={
+              accent ? "stroke-turqoise dark:stroke-purple" : "stroke-current"
+            }
+          />
+          {label && (
+            <text
+              x={label.x}
+              y={label.y}
+              text-anchor={label.anchor ?? "middle"}
+              font-size="12"
+              class={accent ? "fill-turqoise dark:fill-purple" : "fill-current"}
+            >
+              {label.text}
+            </text>
+          )}
+        </g>
+      ))
+    }
+
+    {
+      nodes.map(({ x, y, title, sub, accent }) => (
+        <g>
+          <rect
+            x={x}
+            y={y}
+            width={W}
+            height={H}
+            rx="10"
+            stroke-width={accent ? 2 : 1}
+            class:list={[
+              "fill-white/5",
+              accent
+                ? "stroke-turqoise dark:stroke-purple"
+                : "stroke-light-blue/40 dark:stroke-white/20",
+            ]}
+          />
+          <text
+            x={x + W / 2}
+            y={y + 24}
+            text-anchor="middle"
+            font-size="15"
+            font-weight="600"
+            class="fill-white"
+          >
+            {title}
+          </text>
+          <text
+            x={x + W / 2}
+            y={y + 43}
+            text-anchor="middle"
+            font-size="12"
+            class:list={[
+              accent
+                ? "fill-turqoise dark:fill-purple"
+                : "fill-light-blue dark:fill-gray-400",
+            ]}
+          >
+            {sub}
+          </text>
+        </g>
+      ))
+    }
+  </svg>
+</div>

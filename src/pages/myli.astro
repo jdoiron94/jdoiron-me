@@ -1,0 +1,403 @@
+---
+import activity from "@/assets/projects/myli/activity.png"
+import apiDocs from "@/assets/projects/myli/api-docs.png"
+import comments from "@/assets/projects/myli/comments.png"
+import compare from "@/assets/projects/myli/compare.png"
+import cookMode from "@/assets/projects/myli/cook-mode.png"
+import editorIngredients from "@/assets/projects/myli/editor-ingredients.png"
+import groceryList from "@/assets/projects/myli/grocery-list.png"
+import importForm from "@/assets/projects/myli/import.png"
+import recipe from "@/assets/projects/myli/recipe.png"
+import search from "@/assets/projects/myli/search.png"
+import users from "@/assets/projects/myli/users.png"
+import Feature from "@/components/Feature.astro"
+import ArchitectureDiagram from "@/components/myli/ArchitectureDiagram.astro"
+import Screenshot from "@/components/Screenshot.astro"
+import ProjectLayout from "@/layouts/ProjectLayout.astro"
+
+const repo = "https://github.com/jdoiron94/myli"
+const beside = "(min-width: 1024px) 600px, 100vw"
+
+const facts = [
+  { term: "What", detail: "A self-hosted web app for one household" },
+  { term: "Runs on", detail: "A home server, with Docker Compose" },
+  {
+    term: "Built with",
+    detail: "Vue 3, TypeScript, Hono, SQLite, Meilisearch",
+  },
+  { term: "Role", detail: "Solo project: design, code, tests and operations" },
+  { term: "License", detail: "PolyForm Noncommercial 1.0.0" },
+]
+
+const decisions = [
+  {
+    title: "SQLite is the source of truth",
+    body: "Every change to a recipe queues its search update in the same transaction, a transactional outbox, and a background worker pushes it to Meilisearch. Search is eventually consistent, and the index can always be rebuilt from the database. myli rebuilds it on its own when it finds the two out of step.",
+  },
+  {
+    title: "One contract for the API",
+    body: "Zod schemas in a shared package generate the OpenAPI 3.1 document. That one document drives request validation in the Hono API, the typed client the Vue app calls it through, and the API's reference docs.",
+  },
+  {
+    title: "HTTPS on the home network",
+    body: "Caddy serves myli over HTTPS from its own local certificate authority. Browsers only let a page keep the screen awake from a secure origin, and cook mode needs that on a phone.",
+  },
+  {
+    title: "Private means private",
+    body: "Every permission check goes through one shared policy module, used by both the API and the UI. A test sends every endpoint's request as every role and checks the answer against that policy, and every path a private recipe could leak through has a test of its own.",
+  },
+]
+
+const stack = [
+  {
+    layer: "Frontend",
+    tech: "Vue 3, TypeScript, Vite, Vue Router, TanStack Query, VeeValidate, shadcn-vue, Tailwind, Milkdown",
+  },
+  { layer: "API", tech: "Node, TypeScript, Hono, Zod, OpenAPI 3.1" },
+  { layer: "Data", tech: "SQLite, Drizzle ORM" },
+  { layer: "Search", tech: "Meilisearch" },
+  { layer: "Auth", tech: "Better Auth" },
+  {
+    layer: "Infrastructure",
+    tech: "Docker Compose, Caddy, Garage (optional S3 storage)",
+  },
+  {
+    layer: "Testing",
+    tech: "Vitest, Testing Library, fast-check, Testcontainers, Playwright, axe",
+  },
+]
+
+const practices = [
+  {
+    title: "Decisions on the record",
+    body: "Each significant choice, from running TypeScript on Node without a build step to how public links carry their token, is written up as an architecture decision record.",
+    link: { href: `${repo}/tree/main/docs/adr`, text: "Read the 19 ADRs" },
+  },
+  {
+    title: "Tested where it matters",
+    body: "Component and API tests, property-based tests for parsing, scaling and grocery lists, real Meilisearch and S3 in containers, and an end-to-end journey in Chromium and Firefox that checks accessibility with axe, in both themes, and fails on any Content Security Policy violation.",
+  },
+  {
+    title: "Careful with dependencies",
+    body: "Every dependency is free and self-hostable, pinned to an exact version, and at least a week old before it's installed, which pnpm enforces. GitHub Actions are pinned by commit, and Renovate's updates wait for review.",
+  },
+  {
+    title: "Released by the pipeline",
+    body: "Conventional commits feed release-please, which keeps the changelog and version. Merging its pull request tags the release and publishes the Docker images.",
+    link: { href: `${repo}/blob/main/CHANGELOG.md`, text: "See the changelog" },
+  },
+]
+---
+
+<ProjectLayout slug="myli">
+  <section class="mx-auto max-w-6xl px-6 pb-6 pt-16 md:px-10 md:pt-24">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="space-y-5 text-lg leading-relaxed lg:col-span-7 xl:text-xl">
+        <h2 class="text-3xl font-bold text-blue dark:text-white">What it is</h2>
+        <p>
+          myli is a recipe manager that a household runs for itself. It lives on
+          a home server, and everyone in the house shares one collection of
+          recipes, from their phones and laptops, without handing them to a
+          third-party service.
+        </p>
+        <p>
+          It treats a recipe as data rather than a block of text, which is what
+          lets it scale a recipe, convert its units, search by ingredient and
+          add up a week's grocery list. Around that sit the things that make it
+          work for several people: drafts, revision history, comments, roles,
+          backups.
+        </p>
+      </div>
+      <aside class="lg:col-span-5">
+        <h2 class="sr-only">At a glance</h2>
+        <dl
+          class="divide-y divide-black/5 rounded-xl border border-black/5 bg-surface px-6 dark:divide-white/10 dark:border-white/10 dark:bg-white/5"
+        >
+          {
+            facts.map(({ term, detail }) => (
+              <div class="grid grid-cols-3 gap-4 py-4">
+                <dt class="text-sm font-medium uppercase tracking-wider text-teal dark:text-purple">
+                  {term}
+                </dt>
+                <dd class="col-span-2 text-light-black dark:text-white">
+                  {detail}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <Feature eyebrow="Recipes" title="Recipes as structured data">
+    <p>
+      Ingredients and steps are records, not one long string. Type an ingredient
+      the way you'd write it, like <em>“2 cups flour, sifted”</em>, and myli
+      reads the quantity, unit, name and note, showing under each line how it
+      read it so you can correct it.
+    </p>
+    <p>
+      That structure is what the rest is built on: <strong>scaling</strong> to any
+      serving size, shown as readable fractions, <strong>US or metric</strong> units,
+      prep, cook and total times, allergens, and nutrition per serving.
+    </p>
+    <Fragment slot="media">
+      <Screenshot
+        src={recipe}
+        sizes={beside}
+        alt="A recipe's page: its rating and actions, a large photo of the dish, its times and servings, its ingredients with a servings control and US or metric units, and its numbered steps."
+        caption="A recipe, with its servings and units controls beside the ingredients."
+      />
+      <Screenshot
+        src={editorIngredients}
+        sizes={beside}
+        alt="The recipe editor's ingredients: one line per ingredient as it was typed, and under each, how myli read it."
+        caption="The editor reads each line as it's typed, and shows how."
+      />
+    </Fragment>
+  </Feature>
+
+  <Feature eyebrow="Search" title="Find it, even misspelled" reverse>
+    <p>
+      Search is typo-tolerant full-text search, backed by Meilisearch. Narrow it
+      by
+      <strong>ingredients</strong>, cuisine, meal, diet, difficulty and total
+      time, leave out
+      <strong>allergens</strong>, and sort by rating, recency or time. Every
+      filter shows how many recipes it would leave.
+    </p>
+    <p>
+      The whole search lives in the address, so a search can be bookmarked or
+      sent to someone else in the house.
+    </p>
+    <Fragment slot="media">
+      <Screenshot
+        src={search}
+        sizes={beside}
+        alt="Search, filtered to recipes with garlic that are vegetarian, with counts beside each cuisine, meal and diet, and three matching recipes shown as cards with their photos."
+        caption="Vegetarian recipes with garlic, ready within 45 minutes."
+      />
+    </Fragment>
+  </Feature>
+
+  <Feature eyebrow="Grocery lists" title="One list for the week's shopping">
+    <p>
+      Gather recipes into a collection, like <em>Weeknight dinners</em>, and
+      myli adds up their ingredients into a single grocery list: <strong
+        >scaled</strong
+      > to the servings chosen for each recipe, with <strong
+        >units converted</strong
+      > and <strong>duplicates merged</strong>.
+    </p>
+    <p>Tick items off in the store, or print it.</p>
+    <Fragment slot="media">
+      <Screenshot
+        src={groceryList}
+        sizes={beside}
+        alt="A collection's grocery list: the servings for each of its three recipes, and the ingredients to buy, added up, each with a checkbox and the recipe it's for."
+        caption="Three recipes' ingredients, added up into one list."
+      />
+    </Fragment>
+  </Feature>
+
+  <Feature eyebrow="Cook mode" title="Made for the kitchen" reverse>
+    <p>
+      Cook mode shows the whole recipe in large type, with the same servings and
+      units controls, and keeps the phone's <strong>screen awake</strong> while it's
+      open, so it doesn't lock halfway through.
+    </p>
+    <p>
+      Light and dark themes follow the device's setting or your own choice, and
+      every recipe prints cleanly on paper.
+    </p>
+    <Fragment slot="media">
+      <Screenshot
+        src={cookMode}
+        sizes="300px"
+        class="mx-auto max-w-[300px]"
+        alt="Cook mode on a phone, in the dark theme: the recipe's title, a note that the screen stays on, and its ingredients in large type with servings and units controls."
+        caption="Cook mode on a phone, in the dark theme."
+      />
+    </Fragment>
+  </Feature>
+
+  <Feature eyebrow="Collaboration" title="Built for more than one cook">
+    <p>
+      Changes start as <strong>drafts</strong>. Publishing one records a new
+      <strong>revision</strong> with a note on what changed, and any two revisions
+      can be compared side by side, or an older one restored. If two people edit
+      the same recipe at once, myli catches it instead of letting one overwrite the
+      other.
+    </p>
+    <p>
+      Recipes collect <strong>comments</strong> and <strong>ratings</strong>,
+      everyone can keep
+      <strong>private notes</strong>, and the home page and Activity page show
+      what the rest of the household has been adding and changing. Deleted
+      recipes wait in a trash for 30 days.
+    </p>
+    <Fragment slot="media">
+      <Screenshot
+        src={compare}
+        sizes={beside}
+        alt="Two revisions of a pancake recipe compared: the prep time went from 10 to 20 minutes, the flour was split into all-purpose and whole-wheat, and a sentence was added to the second step, each change marked."
+        caption="Comparing two revisions of a recipe."
+      />
+      <Screenshot
+        src={activity}
+        sizes={beside}
+        alt="Recent activity: another member changed a recipe, with their note and the parts that changed, added several recipes, and commented on one."
+        caption="Recent activity, with what each change touched."
+      />
+      <Screenshot
+        src={comments}
+        sizes="(min-width: 1024px) 500px, 100vw"
+        class="max-w-[500px]"
+        alt="Below a recipe: a private note field, and comments from two members."
+        caption="A private note, and comments from the household."
+      />
+    </Fragment>
+  </Feature>
+
+  <Feature eyebrow="Your data" title="Recipes in, recipes out" reverse>
+    <p>
+      Paste a link to a recipe site and myli reads its schema.org data into a
+      new recipe, photo included, to check before saving. The fetch goes only to
+      public addresses, checked at the moment it connects, so a link can't reach
+      into the home network.
+    </p>
+    <p>
+      Recipes export as JSON or schema.org JSON-LD, admins can export the whole
+      instance as one archive, and a <strong>nightly backup</strong> of the database
+      and photos restores with a single command. Photos stay on the server's disk,
+      or in any S3-compatible bucket.
+    </p>
+    <Fragment slot="media">
+      <Screenshot
+        src={importForm}
+        sizes={beside}
+        alt="The New recipe page's Import from a link form: a field for the address of a recipe's page, and an Import button."
+        caption="Importing a recipe from another site."
+      />
+    </Fragment>
+  </Feature>
+
+  <Feature eyebrow="Accounts" title="Invite-only, with roles">
+    <p>
+      Accounts are by invitation, with <strong>admin</strong>, <strong
+        >editor</strong
+      > and
+      <strong>viewer</strong> roles. Each recipe is private, shared with the whole
+      household, or shared through a read-only public link anyone can open.
+    </p>
+    <p>
+      People verify their email address, reset forgotten passwords and choose a
+      profile photo, and admins get an audit log of who did what.
+    </p>
+    <Fragment slot="media">
+      <Screenshot
+        src={users}
+        sizes={beside}
+        alt="The Users page: three demo members with their email, role, status and the date they joined, and buttons to change a role or deactivate someone."
+        caption="Managing who can do what."
+      />
+    </Fragment>
+  </Feature>
+
+  <section
+    class="mt-10 bg-blue text-light-blue dark:border-y dark:border-white/10 dark:bg-black dark:text-gray"
+  >
+    <div class="mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-24">
+      <p
+        class="text-sm font-medium uppercase tracking-widest text-turqoise dark:text-purple"
+      >
+        Architecture
+      </p>
+      <h2 class="mt-1 text-3xl font-bold text-white md:text-4xl">
+        How it's built
+      </h2>
+      <p class="mt-5 max-w-3xl text-lg leading-relaxed">
+        myli is a TypeScript monorepo: a Vue single-page app, a Hono API, and a
+        shared package of schemas, the permission policy, and the scaling, unit
+        and grocery-list logic that both of them use. Docker Compose runs it as
+        a few small services.
+      </p>
+
+      <div class="mt-12">
+        <ArchitectureDiagram />
+      </div>
+
+      <div class="mt-14 grid gap-6 md:grid-cols-2">
+        {
+          decisions.map(({ title, body }) => (
+            <div class="rounded-xl border border-white/10 bg-white/5 p-6">
+              <h3 class="text-xl font-semibold text-white">{title}</h3>
+              <p class="mt-3 leading-relaxed">{body}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-16 grid items-start gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <h3 class="text-2xl font-semibold text-white">Stack</h3>
+          <dl class="mt-6 divide-y divide-white/10 border-y border-white/10">
+            {
+              stack.map(({ layer, tech }) => (
+                <div class="grid grid-cols-3 gap-4 py-3">
+                  <dt class="font-medium text-turqoise dark:text-purple">
+                    {layer}
+                  </dt>
+                  <dd class="col-span-2">{tech}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+        <div class="lg:col-span-7">
+          <Screenshot
+            src={apiDocs}
+            sizes={beside}
+            alt="myli's API reference, rendered by Scalar from its OpenAPI 3.1 document: a list of the API's sections, from setup and users to recipes, collections and search."
+            caption="The API reference, generated from the same schemas the API validates with."
+            class="[&_figcaption]:text-light-blue dark:[&_figcaption]:text-gray"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-24">
+    <p
+      class="text-sm font-medium uppercase tracking-widest text-teal dark:text-purple"
+    >
+      Practice
+    </p>
+    <h2 class="mt-1 text-3xl font-bold text-blue dark:text-white md:text-4xl">
+      How it's made
+    </h2>
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {
+        practices.map(({ title, body, link }) => (
+          <div class="flex flex-col rounded-xl border border-black/5 bg-surface p-6 dark:border-white/10 dark:bg-white/5">
+            <h3 class="text-xl font-semibold text-blue dark:text-white">
+              {title}
+            </h3>
+            <p class="mt-3 leading-relaxed">{body}</p>
+            {link && (
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-auto pt-4 font-semibold text-teal hover:text-blue dark:text-purple dark:hover:text-white"
+              >
+                {link.text} <span aria-hidden="true">&rarr;</span>
+              </a>
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</ProjectLayout>

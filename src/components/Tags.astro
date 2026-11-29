@@ -1,0 +1,27 @@
+---
+interface Props {
+  tags: string[]
+  /** `dark` for a dark background, like the header of a project's page. */
+  on?: "light" | "dark"
+  class?: string
+}
+
+const { tags, on = "light", class: className } = Astro.props
+---
+
+<ul class:list={["flex list-none flex-wrap gap-2 p-0", className]}>
+  {
+    tags.map((tag) => (
+      <li
+        class:list={[
+          "rounded-full px-3 py-1 text-sm",
+          on === "light"
+            ? "bg-blue/5 text-blue dark:bg-white/10 dark:text-white"
+            : "bg-white/10 text-white",
+        ]}
+      >
+        {tag}
+      </li>
+    ))
+  }
+</ul>

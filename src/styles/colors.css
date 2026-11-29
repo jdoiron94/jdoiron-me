@@ -5,9 +5,13 @@
   --color-black: #000;
   --color-light-black: #212529;
   --color-blue: #1c2f4e;
+  --color-deep-blue: #132035;
   --color-light-gray: #f4f6f6;
   --color-gray: var(--color-gray-400);
   --color-turqoise: #5fc3c5;
+  /* Turquoise dark enough for text on light backgrounds (WCAG AA). */
+  --color-teal: #1f7a7c;
   --color-light-blue: #98acc7;
   --color-purple: var(--color-violet-500);
+  --color-surface: #ffffff;
 }

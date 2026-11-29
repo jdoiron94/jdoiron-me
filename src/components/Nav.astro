@@ -1,20 +1,43 @@
+---
+const links = [
+  { label: "GitHub", href: "https://github.com/jdoiron94", external: true },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/jdoiron94/",
+    external: true,
+  },
+]
+---
+
 <nav
-  class="flex flex-nowrap items-center justify-start px-2 py-4 bg-blue dark:bg-black text-turqoise dark:text-purple"
+  aria-label="Site"
+  class="bg-blue text-turqoise dark:border-b dark:border-white/10 dark:bg-black dark:text-purple"
 >
-  <ul class="flex flex-row ml-auto list-none">
-    <li class="px-2">
-      <a
-        class="px-2 py-4 hover:text-white"
-        href="https://github.com/jdoiron94"
-        target="_blank"
-        rel="noopener noreferrer">Projects</a
-      >
-    </li>
-    <li class="px-2">
-      <a
-        class="px-2 py-4 hover:text-white"
-        href="Jacob Doiron - Senior Software Engineer 2025 Resume.pdf">Resume</a
-      >
-    </li>
-  </ul>
+  <div
+    class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-4 md:px-10"
+  >
+    <a
+      href="/"
+      class="font-semibold text-white hover:text-turqoise dark:hover:text-purple"
+      >jdoiron<span class="text-turqoise dark:text-purple">.me</span></a
+    >
+    <ul class="-mx-2 flex list-none flex-row">
+      {
+        links.map(({ label, href, external }) => (
+          <li>
+            <a
+              class="px-2 py-2 hover:text-white"
+              href={href}
+              {...(external && {
+                target: "_blank",
+                rel: "noopener noreferrer",
+              })}
+            >
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </nav>

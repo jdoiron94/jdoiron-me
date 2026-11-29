@@ -1,0 +1,67 @@
+---
+import { getImage, Image } from "astro:assets"
+import type { Project } from "@/data/projects"
+import Tags from "@/components/Tags.astro"
+
+interface Props {
+  project: Project
+}
+
+const { project } = Astro.props
+const sizes = "(min-width: 1024px) 560px, 100vw"
+const widths = [480, 800, 1280]
+const darkCover = project.coverDark
+  ? await getImage({ src: project.coverDark, widths, sizes, format: "webp" })
+  : undefined
+---
+
+<a
+  href={`/${project.slug}`}
+  class="group grid overflow-hidden rounded-xl border border-black/5 bg-surface shadow-sm transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue/10 motion-reduce:hover:translate-y-0 md:grid-cols-5 dark:border-white/10 dark:bg-white/5 dark:hover:border-white/25 dark:hover:shadow-none"
+>
+  <div class="bg-blue/5 p-4 sm:p-6 md:col-span-3 dark:bg-white/5">
+    <picture>
+      {
+        darkCover && (
+          <source
+            media="(prefers-color-scheme: dark)"
+            srcset={darkCover.srcSet.attribute}
+            sizes={sizes}
+          />
+        )
+      }
+      <Image
+        src={project.cover}
+        alt=""
+        widths={widths}
+        sizes={sizes}
+        class="block h-auto w-full rounded-md border border-black/10 shadow-lg shadow-blue/10 dark:border-white/15 dark:shadow-none"
+      />
+    </picture>
+  </div>
+  <div class="flex flex-col p-6 md:col-span-2 md:p-8">
+    <p
+      class="text-sm font-medium uppercase tracking-widest text-teal dark:text-purple"
+    >
+      {project.year}
+    </p>
+    <h3 class="mt-1 text-3xl font-bold text-blue dark:text-white">
+      {project.name}
+    </h3>
+    <p class="mt-3 text-lg text-light-black dark:text-white">
+      {project.tagline}
+    </p>
+    <p class="mt-3 leading-relaxed text-light-black/80 dark:text-gray">
+      {project.summary}
+    </p>
+    <Tags tags={project.tags} class="mt-6" />
+    <p class="mt-auto pt-6 font-semibold text-teal dark:text-purple">
+      Read more about {project.name}
+      <span
+        aria-hidden="true"
+        class="inline-block transition group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0"
+        >&rarr;</span
+      >
+    </p>
+  </div>
+</a>
