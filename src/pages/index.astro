@@ -5,29 +5,27 @@ import Layout from "@/layouts/Layout.astro"
 ---
 
 <Layout>
-  <section class="bg-blue text-light-blue dark:bg-black dark:text-gray">
+  <section class="border-b border-band-edge bg-band text-band-body">
     <div class="mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
       <h1
-        class="text-4xl text-white animate-fade animate-duration-2000 animate-ease-in motion-reduce:animate-none md:text-5xl"
+        class="text-4xl text-band-heading animate-fade animate-duration-2000 animate-ease-in motion-reduce:animate-none md:text-5xl"
       >
         Hi, my name is <span class="font-bold">Jacob Doiron</span>.
       </h1>
       <p
         class="mt-6 max-w-3xl text-xl leading-relaxed tracking-wide animate-fade animate-duration-2000 animate-ease-in animate-delay-500 motion-reduce:animate-none md:text-2xl"
       >
-        I'm a <span class="text-turqoise dark:text-purple"
-          >senior software engineer</span
-        >
+        I'm a <span class="text-highlight">senior software engineer</span>
         who enjoys building systems, most recently at
-        <span class="text-turqoise dark:text-purple">TechnologyAdvice</span>.
-        Here's what I've been building lately.
+        <span class="text-highlight">TechnologyAdvice</span>. Here's what I've
+        been building lately.
       </p>
     </div>
   </section>
 
   <section id="projects" class="scroll-mt-4">
     <div class="mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-24">
-      <h2 class="text-4xl font-bold text-blue dark:text-white">Projects</h2>
+      <h2 class="text-4xl font-bold text-heading">Projects</h2>
       <ul class="mt-10 list-none space-y-10 p-0">
         {
           projects.map((project) => (
@@ -40,20 +38,20 @@ import Layout from "@/layouts/Layout.astro"
     </div>
   </section>
 
-  <section class="border-t border-black/5 dark:border-white/10">
+  <section class="border-t border-line">
     <div class="mx-auto max-w-6xl px-6 py-16 text-center md:px-10 md:py-20">
-      <h2 class="text-3xl font-bold text-blue dark:text-white">Get in touch</h2>
+      <h2 class="text-3xl font-bold text-heading">Get in touch</h2>
       <p class="mt-4 text-lg">
         Find me on
         <a
-          class="font-semibold text-teal hover:text-blue dark:text-purple dark:hover:text-white"
+          class="font-semibold text-accent hover:text-heading"
           href="https://www.linkedin.com/in/jdoiron94/"
           target="_blank"
           rel="noopener noreferrer">LinkedIn</a
         >
         or
         <a
-          class="font-semibold text-teal hover:text-blue dark:text-purple dark:hover:text-white"
+          class="font-semibold text-accent hover:text-heading"
           href="https://github.com/jdoiron94"
           target="_blank"
           rel="noopener noreferrer">GitHub</a

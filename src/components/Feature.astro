@@ -23,14 +23,14 @@ const { title, eyebrow, reverse = false } = Astro.props
     >
       {
         eyebrow && (
-          <p class="text-sm font-medium uppercase tracking-widest text-teal dark:text-purple">
+          <p class="text-sm font-medium uppercase tracking-widest text-accent">
             {eyebrow}
           </p>
         )
       }
-      <h2 class="mt-1 text-3xl font-bold text-blue dark:text-white">{title}</h2>
+      <h2 class="mt-1 text-3xl font-bold text-heading">{title}</h2>
       <div
-        class="mt-5 space-y-4 text-lg leading-relaxed [&_strong]:font-semibold [&_strong]:text-blue dark:[&_strong]:text-white"
+        class="mt-5 space-y-4 text-lg leading-relaxed [&_strong]:font-semibold [&_strong]:text-heading"
       >
         <slot />
       </div>

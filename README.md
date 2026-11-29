@@ -26,9 +26,10 @@ src/
 ├── layouts/
 │   ├── Layout.astro          the page shell: nav, footer, title and description
 │   └── ProjectLayout.astro   a project's page: header, cover screenshot, links back
-└── pages/
-    ├── index.astro           the intro and the list of projects
-    └── myli.astro            myli's page, at /myli
+├── pages/
+│   ├── index.astro           the intro and the list of projects
+│   └── myli.astro            myli's page, at /myli
+└── styles/colors.css         the colors, named by what they're for, in light and dark
 ```
 
 ### Adding a project

@@ -42,7 +42,7 @@ const edges = [
 <div class="overflow-x-auto">
   <svg
     viewBox="0 0 1050 356"
-    class="h-auto w-full min-w-[720px] text-light-blue dark:text-gray-500"
+    class="h-auto w-full min-w-[720px] text-band-body"
     role="img"
     aria-labelledby="myli-arch-title myli-arch-desc"
   >
@@ -76,8 +76,7 @@ const edges = [
         markerHeight="7"
         orient="auto-start-reverse"
       >
-        <path d="M0,0 L10,5 L0,10 z" class="fill-turqoise dark:fill-purple"
-        ></path>
+        <path d="M0,0 L10,5 L0,10 z" class="fill-highlight"></path>
       </marker>
     </defs>
 
@@ -90,9 +89,7 @@ const edges = [
             stroke-width="1.5"
             stroke-dasharray={accent ? "5 4" : undefined}
             marker-end={`url(#myli-arch-arrow${accent ? "-accent" : ""})`}
-            class={
-              accent ? "stroke-turqoise dark:stroke-purple" : "stroke-current"
-            }
+            class={accent ? "stroke-highlight" : "stroke-current"}
           />
           {label && (
             <text
@@ -100,7 +97,7 @@ const edges = [
               y={label.y}
               text-anchor={label.anchor ?? "middle"}
               font-size="12"
-              class={accent ? "fill-turqoise dark:fill-purple" : "fill-current"}
+              class={accent ? "fill-highlight" : "fill-current"}
             >
               {label.text}
             </text>
@@ -120,10 +117,8 @@ const edges = [
             rx="10"
             stroke-width={accent ? 2 : 1}
             class:list={[
-              "fill-white/5",
-              accent
-                ? "stroke-turqoise dark:stroke-purple"
-                : "stroke-light-blue/40 dark:stroke-white/20",
+              "fill-band-heading/5",
+              accent ? "stroke-highlight" : "stroke-band-body/40",
             ]}
           />
           <text
@@ -132,7 +127,7 @@ const edges = [
             text-anchor="middle"
             font-size="15"
             font-weight="600"
-            class="fill-white"
+            class="fill-band-heading"
           >
             {title}
           </text>
@@ -141,11 +136,7 @@ const edges = [
             y={y + 43}
             text-anchor="middle"
             font-size="12"
-            class:list={[
-              accent
-                ? "fill-turqoise dark:fill-purple"
-                : "fill-light-blue dark:fill-gray-400",
-            ]}
+            class:list={[accent ? "fill-highlight" : "fill-band-body"]}
           >
             {sub}
           </text>

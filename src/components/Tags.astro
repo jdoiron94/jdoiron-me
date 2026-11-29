@@ -16,8 +16,8 @@ const { tags, on = "light", class: className } = Astro.props
         class:list={[
           "rounded-full px-3 py-1 text-sm",
           on === "light"
-            ? "bg-blue/5 text-blue dark:bg-white/10 dark:text-white"
-            : "bg-white/10 text-white",
+            ? "bg-tag text-tag-text"
+            : "bg-band-heading/10 text-band-heading",
         ]}
       >
         {tag}

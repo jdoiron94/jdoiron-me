@@ -1,17 +1,86 @@
 @import "tailwindcss";
 
-@theme {
-  --color-white: #eeeeee;
-  --color-black: #000;
-  --color-light-black: #212529;
-  --color-blue: #1c2f4e;
-  --color-deep-blue: #132035;
-  --color-light-gray: #f4f6f6;
-  --color-gray: var(--color-gray-400);
-  --color-turqoise: #5fc3c5;
-  /* Turquoise dark enough for text on light backgrounds (WCAG AA). */
-  --color-teal: #1f7a7c;
-  --color-light-blue: #98acc7;
-  --color-purple: var(--color-violet-500);
-  --color-surface: #ffffff;
+/*
+ * The site's colors, named by what they're for, in light and dark: the Graphite & Cobalt palette.
+ * Components use the names (`bg-page`, `text-accent`), so a color is changed here, once, for both
+ * themes. Every text color passes WCAG AA (4.5:1) on the color it's shown on.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* The page, its cards, the tint behind a card's screenshot, and borders. */
+  --page: #f6f7f9;
+  --card: #ffffff;
+  --pane: #eceef2;
+  --line: #e0e3e9;
+
+  /* Text on the page and its cards. */
+  --heading: #15171c;
+  --body: #30343c;
+  --muted: #5b616c;
+  --accent: #2945d1;
+
+  /* The dark band: the header and intro, a project's header, "How it's built", the footer. */
+  --band: #15171c;
+  --band-deep: #0f1114;
+  --band-edge: transparent;
+  --band-heading: #f2f3f6;
+  --band-body: #a5abb7;
+  --highlight: #93a6ff;
+
+  --button: #3352f0;
+  --button-hover: #2945d1;
+  --button-text: #ffffff;
+  --tag: #eceef2;
+  --tag-text: #30343c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0e1013;
+    --card: #16191e;
+    --pane: #121418;
+    --line: #252a32;
+
+    --heading: #f2f3f6;
+    --body: #c8ccd4;
+    --muted: #979dab;
+    --accent: #98abff;
+
+    --band: #090a0d;
+    --band-deep: #090a0d;
+    /* The band is only a little darker than the page here, so a line marks where it ends. */
+    --band-edge: #252a32;
+    --band-heading: #f2f3f6;
+    --band-body: #979dab;
+    --highlight: #98abff;
+
+    --button: #98abff;
+    --button-hover: #b5c3ff;
+    --button-text: #0e1013;
+    --tag: #1e2229;
+    --tag-text: #c8ccd4;
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-pane: var(--pane);
+  --color-line: var(--line);
+  --color-heading: var(--heading);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-band: var(--band);
+  --color-band-deep: var(--band-deep);
+  --color-band-edge: var(--band-edge);
+  --color-band-heading: var(--band-heading);
+  --color-band-body: var(--band-body);
+  --color-highlight: var(--highlight);
+  --color-button: var(--button);
+  --color-button-hover: var(--button-hover);
+  --color-button-text: var(--button-text);
+  --color-tag: var(--tag);
+  --color-tag-text: var(--tag-text);
 }

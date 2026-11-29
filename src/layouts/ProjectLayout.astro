@@ -16,20 +16,18 @@ const project = projectBySlug(Astro.props.slug)
   title={`${project.name}: ${project.tagline.replace(/\.$/, "")} · Jacob Doiron`}
   description={project.summary}
 >
-  <section class="bg-blue text-light-blue dark:bg-black dark:text-gray">
+  <section class="bg-band text-band-body">
     <div class="mx-auto max-w-6xl px-6 pb-36 pt-10 md:px-10 md:pb-56">
-      <a
-        href="/#projects"
-        class="text-turqoise hover:text-white dark:text-purple dark:hover:text-white"
+      <a href="/#projects" class="text-highlight hover:text-band-heading"
         ><span aria-hidden="true">&larr;</span> All projects</a
       >
       <p
-        class="mt-12 text-sm font-medium uppercase tracking-widest text-turqoise dark:text-purple"
+        class="mt-12 text-sm font-medium uppercase tracking-widest text-highlight"
       >
         Project · {project.year}
       </p>
       <h1
-        class="mt-2 text-5xl font-bold text-white animate-fade animate-duration-1000 motion-reduce:animate-none md:text-7xl"
+        class="mt-2 text-5xl font-bold text-band-heading animate-fade animate-duration-1000 motion-reduce:animate-none md:text-7xl"
       >
         {project.name}
       </h1>
@@ -43,7 +41,7 @@ const project = projectBySlug(Astro.props.slug)
               href={project.source}
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-md bg-turqoise px-5 py-2.5 font-semibold text-blue hover:bg-white dark:bg-violet-600 dark:text-white dark:hover:bg-violet-500"
+              class="rounded-md bg-button px-5 py-2.5 font-semibold text-button-text hover:bg-button-hover"
             >
               Source on GitHub
             </a>
@@ -65,13 +63,11 @@ const project = projectBySlug(Astro.props.slug)
 
   <slot />
 
-  <section class="border-t border-black/5 dark:border-white/10">
+  <section class="border-t border-line">
     <div
       class="mx-auto flex max-w-6xl flex-col items-start gap-6 px-6 py-16 md:flex-row md:items-center md:justify-between md:px-10"
     >
-      <a
-        href="/#projects"
-        class="font-semibold text-teal hover:text-blue dark:text-purple dark:hover:text-white"
+      <a href="/#projects" class="font-semibold text-accent hover:text-heading"
         ><span aria-hidden="true">&larr;</span> All projects</a
       >
       {
@@ -80,7 +76,7 @@ const project = projectBySlug(Astro.props.slug)
             href={project.source}
             target="_blank"
             rel="noopener noreferrer"
-            class="rounded-md bg-blue px-5 py-2.5 font-semibold text-white hover:bg-deep-blue dark:bg-violet-600 dark:hover:bg-violet-500"
+            class="rounded-md bg-button px-5 py-2.5 font-semibold text-button-text hover:bg-button-hover"
           >
             Read the source on GitHub
           </a>
