@@ -1,0 +1,35 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:best-practices", ":semanticCommits"],
+  "schedule": ["* * * * 1"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* * * * 1"]
+  },
+  "prHourlyLimit": 0,
+  "automerge": false,
+  "rangeStrategy": "pin",
+  "postUpdateOptions": ["pnpmDedupe"],
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "vulnerabilityAlerts": {
+    "minimumReleaseAge": "7 days"
+  },
+  "packageRules": [
+    {
+      "description": "tailwindcss and its Vite plugin are released together, at the same version.",
+      "matchPackageNames": ["tailwindcss", "@tailwindcss/*"],
+      "groupName": "Tailwind CSS"
+    },
+    {
+      "description": "Prettier and its Astro plugin, which depends on it.",
+      "matchPackageNames": ["prettier", "prettier-plugin-astro"],
+      "groupName": "Prettier"
+    },
+    {
+      "description": "Only releases at least a week old, as pnpm-workspace.yaml requires. Last, so it overrides config:best-practices' 3 days for npm.",
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "minimumReleaseAge": "7 days"
+    }
+  ]
+}

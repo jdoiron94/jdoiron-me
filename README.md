@@ -14,7 +14,7 @@ Run these from the root of the project:
 | `pnpm preview`  | Serves the build locally, to check it before deploying |
 | `pnpm prettier` | Checks formatting (`pnpm prettier:fix` fixes it)       |
 
-Dependencies are managed with [pnpm](https://pnpm.io). `pnpm-workspace.yaml` sets `minimumReleaseAge`, so pnpm only installs package versions that have been published for at least 7 days.
+Dependencies are managed with [pnpm](https://pnpm.io). `pnpm-workspace.yaml` sets `minimumReleaseAge`, so pnpm only installs package versions that have been published for at least 7 days. [Renovate](renovate.json) opens dependency PRs on Mondays, only for releases at least a week old, with versions pinned exactly, and each waits for review.
 
 ## How it's laid out
 

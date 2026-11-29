@@ -176,19 +176,19 @@ importers:
   .:
     dependencies:
       '@tailwindcss/vite':
-        specifier: ^4.3.5
+        specifier: 4.3.5
         version: 4.3.5(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
       astro:
-        specifier: ^7.4.13
+        specifier: 7.4.13
         version: 7.4.13(jiti@2.7.0)(yaml@2.9.1)
       sharp:
-        specifier: ^0.35.5
+        specifier: 0.35.5
         version: 0.35.5
       tailwindcss:
-        specifier: ^4.3.5
+        specifier: 4.3.5
         version: 4.3.5
       tailwindcss-animated:
-        specifier: ^2.1.0
+        specifier: 2.1.0
         version: 2.1.0(tailwindcss@4.3.5)
     devDependencies:
       prettier:
