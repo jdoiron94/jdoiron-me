@@ -27,8 +27,12 @@ import Layout from "@/layouts/Layout.astro"
     <div class="mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-24">
       <h2 class="text-4xl font-bold text-heading">Projects</h2>
       <ul class="mt-10 list-none space-y-10 p-0">
-        {projects.map((project) => <li>
-          <ProjectCard project={project} />
+        {projects.map((project, index) => <li>
+          {/* The first card is on the first screen on desktop. */}
+          <ProjectCard
+            project={project}
+            loading={index === 0 ? "eager" : "lazy"}
+          />
         </li>)}
       </ul>
     </div>

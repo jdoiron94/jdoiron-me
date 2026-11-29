@@ -5,9 +5,11 @@ import Tags from "@/components/Tags.astro"
 
 interface Props {
   project: Project
+  /** `eager` for a card shown on the first screen, so its cover doesn't wait to load. */
+  loading?: "eager" | "lazy"
 }
 
-const { project } = Astro.props
+const { project, loading = "lazy" } = Astro.props
 const sizes = "(min-width: 1024px) 560px, 100vw"
 const widths = [480, 800, 1280]
 const darkCover = project.coverDark
@@ -33,6 +35,7 @@ const darkCover = project.coverDark
         alt=""
         widths={widths}
         sizes={sizes}
+        loading={loading}
         class="block h-auto w-full rounded-md border border-heading/10 shadow-lg shadow-black/10"
       />
     </picture>
