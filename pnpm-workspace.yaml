@@ -1,0 +1,11 @@
+# Only install package versions that have been published for at least 7 days
+# (value is in minutes). Strict mode makes pnpm fail resolution rather than
+# fall back to a version newer than the cutoff.
+minimumReleaseAge: 10080
+minimumReleaseAgeStrict: true
+
+# Dependencies allowed to run install scripts (managed by `pnpm approve-builds`).
+allowBuilds:
+  "@tailwindcss/oxide": true
+  esbuild: true
+  sharp: true

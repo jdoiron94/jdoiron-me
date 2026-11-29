@@ -2,6 +2,7 @@
   "name": "jdoiron-me",
   "type": "module",
   "version": "2.0.0",
+  "packageManager": "pnpm@12.18.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
