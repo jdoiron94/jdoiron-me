@@ -1,0 +1,54 @@
+---
+/**
+ * A short piece of code or a terminal session, on the dark band's colors in either theme. Each
+ * line is its own element, so formatting the template can't add blank lines the way it could
+ * inside a `<pre>`.
+ */
+interface Line {
+  text: string
+  /**
+   * `command` is typed at a prompt, `output` is what a command printed, and `comment` is a
+   * comment in code. Anything else is code.
+   */
+  tone?: "command" | "output" | "comment"
+}
+
+interface Props {
+  lines: readonly Line[]
+  /** What the code is, for screen readers, such as "A terminal session". */
+  label: string
+  caption?: string
+  class?: string
+}
+
+const { lines, label, caption, class: className } = Astro.props
+---
+
+<figure class={className}>
+  <div
+    role="group"
+    aria-label={label}
+    class="overflow-x-auto rounded-lg border border-band-heading/10 bg-band-deep p-5 shadow-xl shadow-black/10 md:p-6"
+  >
+    <code class="block min-w-max font-mono text-sm leading-relaxed">
+      {lines.map(({ text, tone }) => <span
+        class:list={[
+          "block min-h-[1lh] whitespace-pre",
+          tone === "output" || tone === "comment"
+            ? "text-band-body"
+            : "text-band-heading",
+          tone === "comment" && "italic",
+        ]}
+      >
+        {tone === "command" && <span
+          class="select-none text-highlight"
+          aria-hidden="true"
+          >$&nbsp;</span
+        >}{text}
+      </span>)}
+    </code>
+  </div>
+  {caption && <figcaption class="mt-3 text-sm leading-relaxed text-muted">
+    {caption}
+  </figcaption>}
+</figure>

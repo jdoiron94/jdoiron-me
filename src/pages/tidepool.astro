@@ -1,0 +1,408 @@
+---
+import captureMenu from "@/assets/projects/tidepool/capture-menu.png"
+import notification from "@/assets/projects/tidepool/notification.png"
+import preferences from "@/assets/projects/tidepool/preferences.png"
+import regionSelector from "@/assets/projects/tidepool/region-selector.png"
+import uploaderEditor from "@/assets/projects/tidepool/uploader-editor.png"
+import uploaders from "@/assets/projects/tidepool/uploaders.png"
+import workflows from "@/assets/projects/tidepool/workflows.png"
+import CodeBlock from "@/components/CodeBlock.astro"
+import Feature from "@/components/Feature.astro"
+import Screenshot from "@/components/Screenshot.astro"
+import ArchitectureDiagram from "@/components/tidepool/ArchitectureDiagram.astro"
+import ProjectLayout from "@/layouts/ProjectLayout.astro"
+
+const repo = "https://github.com/jdoiron94/tidepool"
+const beside = "(min-width: 1024px) 600px, 100vw"
+const inlineCode =
+  "rounded bg-pane px-1.5 py-0.5 font-mono text-[0.85em] text-heading"
+
+const facts = [
+  { term: "What", detail: "A screenshot tool for the GNOME desktop" },
+  { term: "Runs on", detail: "GNOME 48 or later, on Wayland, as a Flatpak" },
+  {
+    term: "Built with",
+    detail: "Rust, GTK 4, libadwaita, xdg-desktop-portal, PipeWire",
+  },
+  { term: "Role", detail: "Solo project: design, code, tests and releases" },
+  { term: "License", detail: "GPL-3.0-or-later" },
+]
+
+const terminal = [
+  { text: "tidepool capture monitor --delay 3", tone: "command" },
+  {
+    text: "/home/you/Pictures/Tidepool/Tidepool_2026-12-21_16-00-46.png",
+    tone: "output",
+  },
+  { text: "" },
+  { text: "tidepool run region-upload", tone: "command" },
+  { text: "https://img.example.com/PC_O7LDi.png", tone: "output" },
+  { text: "" },
+  { text: "tidepool uploader import my-host.sxcu", tone: "command" },
+  { text: "tidepool secret set my-host", tone: "command" },
+  { text: "Secret for “my-host”:", tone: "output" },
+] as const
+
+const config = [
+  { text: "[general]" },
+  { text: 'file_name = "Tidepool_{date}_{time}"' },
+  { text: 'format = "webp"' },
+  { text: "" },
+  { text: "# Select a region, upload it, copy the link.", tone: "comment" },
+  { text: "[[workflows]]" },
+  { text: 'name = "region-upload"' },
+  { text: 'mode = "region"' },
+  { text: 'steps = ["save", "upload", "copy-link", "notify"]' },
+  { text: "" },
+  { text: "# Tried first. The token stays in the keyring.", tone: "comment" },
+  { text: "[[uploaders]]" },
+  { text: 'name = "Image host"' },
+  { text: 'type = "http"' },
+  { text: 'request_url = "https://img.example.com/api/upload"' },
+  { text: 'headers = { Authorization = "Bearer {secret:image-host}" }' },
+  { text: 'url = "{json:data.link}"' },
+] as const
+
+const decisions = [
+  {
+    title: "Select on a still image",
+    body: "Selecting over the live desktop needs a protocol GNOME doesn't offer, and lets the screen change while you choose. So Tidepool captures every monitor first, shows that frozen frame in a fullscreen window on each one, and crops the selection from the image it already has: what's saved is exactly what was selected.",
+  },
+  {
+    title: "Copying without stealing focus",
+    body: "GNOME only lets an app set the clipboard while one of its windows has keyboard focus, and quietly drops any other attempt. Experiments found the copy needs focus for under a millisecond, while a window that kept it for 1.2 seconds swallowed 17 keystrokes. So when no Tidepool window is open, it opens a one-pixel window just long enough to copy, through its own Wayland data source, and serves pastes until something else is copied.",
+  },
+  {
+    title: "The config file stays yours",
+    body: "Preferences edits config.toml in place with toml_edit, so comments and layout survive. Each change reads the file again, applies one edit and checks the result before replacing the file in one step, following a symlink for dotfile setups. Uploaders are found by name, so an edit made by hand in the meantime can't redirect a change.",
+  },
+  {
+    title: "No upload is lost",
+    body: "Uploaders are tried in order, each with its own timeout and retries. If every one fails, the image is copied and kept in the history even when the workflow didn't save it, and the notification offers a retry. Each upload records how to delete it, where the host allows that, and Tidepool won't replace an upload it could still delete.",
+  },
+]
+
+const stack = [
+  { layer: "Language", tech: "Rust (2024 edition), Tokio" },
+  { layer: "Interface", tech: "GTK 4, libadwaita, Blueprint" },
+  {
+    layer: "Desktop",
+    tech: "xdg-desktop-portal (ashpd), PipeWire, Wayland, StatusNotifierItem",
+  },
+  { layer: "Data", tech: "SQLite (rusqlite), TOML (toml_edit)" },
+  { layer: "Uploads", tech: "reqwest, rusty-s3, Secret Service (oo7)" },
+  { layer: "Packaging", tech: "Meson, Flatpak, GitHub Actions" },
+  { layer: "Testing", tech: "cargo test, wiremock, Clippy" },
+]
+
+const practices = [
+  {
+    title: "Decisions on the record",
+    body: "Each significant choice, from capturing through portals alone to how the clipboard is set, is written up as an architecture decision record, and updated in place when a later choice changes it.",
+    link: { href: `${repo}/tree/main/docs/adr`, text: "Read the 17 ADRs" },
+  },
+  {
+    title: "Settled by experiment",
+    body: "Questions the documentation didn't answer were measured with throwaway probes: when GNOME accepts a clipboard write, how long it needs focus, and which Wayland protocols each desktop offers sandboxed apps. The findings sit beside the decisions they led to.",
+    link: {
+      href: `${repo}/tree/main/docs/spikes`,
+      text: "Read the experiments",
+    },
+  },
+  {
+    title: "Tested without a desktop",
+    body: "199 tests cover workflows, config edits, the history and file names. Every uploader runs against a mock server: multipart and binary uploads, links read from JSON or plain text, S3 signing and deletes, timeouts, retries and falling back to the next host.",
+  },
+  {
+    title: "Released by the pipeline",
+    body: "Every push to main and every pull request is checked with rustfmt, Clippy with warnings as errors, and the tests, and builds the Flatpak. Pushing a version tag checks it against Cargo, Meson and the AppStream metadata, then drafts the GitHub release with the bundle attached.",
+    link: { href: `${repo}/releases`, text: "Download the latest release" },
+  },
+]
+---
+
+<ProjectLayout slug="tidepool">
+  <section class="mx-auto max-w-6xl px-6 pb-6 pt-16 md:px-10 md:pt-24">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="space-y-5 text-lg leading-relaxed lg:col-span-7 xl:text-xl">
+        <h2 class="text-3xl font-bold text-heading">What it is</h2>
+        <p>
+          Tidepool is a screenshot tool for the GNOME desktop. It captures a
+          region, a window, a monitor or every screen at once, then does what
+          you've set it up to do with the image: save it, upload it to your own
+          image hosts, copy the image or its link, or any mix of those, from a
+          single keypress.
+        </p>
+        <p>
+          On Wayland, an app can't simply read the screen or take over the
+          clipboard. Tidepool works through the desktop's own portals for
+          capture, hotkeys and secrets, and talks to the Wayland clipboard
+          directly where GNOME's rules would otherwise get in the way.
+        </p>
+      </div>
+      <aside class="lg:col-span-5">
+        <h2 class="sr-only">At a glance</h2>
+        <dl
+          class="divide-y divide-line rounded-xl border border-line bg-card px-6"
+        >
+          {facts.map(({ term, detail }) => <div
+            class="grid grid-cols-3 gap-4 py-4"
+          >
+            <dt
+              class="text-sm font-medium uppercase tracking-wider text-accent"
+            >
+              {term}
+            </dt>
+            <dd class="col-span-2 text-heading">{detail}</dd>
+          </div>)}
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <Feature eyebrow="Capture" title="Select over a frozen frame">
+    <p>
+      A region capture freezes every monitor first, then lets you select on that
+      still image, so a closing tooltip or a playing video can't change between
+      what you saw and what you get. A <strong>magnifier</strong> follows the
+      pointer for pixel-exact edges.
+    </p>
+    <p>
+      Turn on confirmation and the selection stays up to adjust: drag it, nudge
+      it with the arrow keys or resize it with Shift, then press Enter.
+      <strong>Window</strong> captures go through GNOME's screen-sharing dialog
+      and trim the shadow that apps with their own title bars draw, and any
+      capture can wait up to a minute first, to open a menu.
+    </p>
+    <Fragment slot="media">
+      <Screenshot
+        src={regionSelector}
+        sizes={beside}
+        alt="Tidepool's region selector over a frozen, dimmed desktop with a code editor open. A hint at the top reads Drag to select an area, Esc to cancel, and a magnifier beside the pointer shows the brackets of the code under it, enlarged to single pixels."
+        caption="Selecting a region, with the pixels under the pointer magnified."
+      />
+    </Fragment>
+  </Feature>
+
+  <Feature eyebrow="Workflows" title="One key from capture to link" reverse>
+    <p>
+      A workflow names a kind of capture and the steps that follow it:
+      <strong>save</strong>, <strong>copy the image</strong>,
+      <strong>upload</strong>, <strong>copy the link</strong>,
+      <strong>notify</strong>. Tidepool comes with six, from
+      <em>region-save</em> to <em>monitor-upload</em>, to change or add to in
+      Preferences.
+    </p>
+    <p>
+      Each one can have its own keyboard shortcut, registered through GNOME's
+      GlobalShortcuts portal. Tidepool then starts when you log in and waits in
+      the background, and its icon in the top bar runs any workflow from a menu.
+    </p>
+    <Fragment slot="media">
+      <Screenshot
+        src={workflows}
+        sizes={beside}
+        alt="Preferences' Workflows page: a switch to run workflows with keyboard shortcuts, turned on, and the list of workflows. Each shows what it captures and its steps, such as Region, save, upload, copy the link, notify, and the keys of those that have them, such as Shift+Ctrl+U."
+        caption="Workflows, and the keys that run them."
+      />
+    </Fragment>
+  </Feature>
+
+  <Feature eyebrow="Uploads" title="Your own hosts, with a fallback">
+    <p>
+      Uploads go to a list of hosts in priority order, and the first that
+      succeeds wins. A host is either a <strong>custom HTTP uploader</strong>,
+      which describes the request and where to find the link in the response and
+      can be imported from a ShareX <code class={inlineCode}>.sxcu</code> file,
+      or <strong>S3-compatible storage</strong> such as AWS S3, Cloudflare R2,
+      Backblaze B2 or MinIO.
+    </p>
+    <p>
+      If every host fails, the image is copied instead and the notification
+      offers to retry. API keys live in the system <strong>keyring</strong>,
+      never the config file: an uploader refers to one by name, as in
+      <code class={inlineCode}>{"{secret:image-host}"}</code>.
+    </p>
+    <Fragment slot="media">
+      <Screenshot
+        src={uploaders}
+        sizes={beside}
+        alt="Preferences' Uploaders page: three uploaders in order. Image host over HTTP and Home MinIO over S3 are turned on, Fallback is turned off, and the path of the config file is below them."
+        caption="Uploaders, tried in order until one succeeds."
+      />
+      <Screenshot
+        src={uploaderEditor}
+        sizes={beside}
+        alt="Editing the Image host uploader: its name, its request URL, POST as the method, the image sent as a multipart form in a field named image, and an Authorization header of Bearer followed by a reference to a stored secret."
+        caption="A custom HTTP uploader, whose token stays in the keyring."
+      />
+    </Fragment>
+  </Feature>
+
+  <Feature eyebrow="History" title="Every capture, and where it went" reverse>
+    <p>
+      History lists every capture, newest first, with a thumbnail and its link
+      or file name. Its button copies the link, or the image if it wasn't
+      uploaded, and its menu opens either one, shows the file, uploads a capture
+      that wasn't, or deletes the upload of one that was.
+    </p>
+    <p>
+      Thumbnails are kept in the history itself, so a capture still shows after
+      its file is moved. An S3 upload is deleted with the uploader's own
+      credentials, and an HTTP host's deletion page opens in the browser.
+    </p>
+    <Fragment slot="media">
+      <Screenshot
+        src={captureMenu}
+        sizes={beside}
+        alt="The History window with a capture's menu open: Copy Image, Copy Link, Open Image, Open Link, Show in Files, Open Deletion Page and Remove from History. Each capture shows a thumbnail, when it was taken, its mode and size, and its link or file name."
+        caption="A capture's menu in History."
+      />
+    </Fragment>
+  </Feature>
+
+  <Feature eyebrow="Notifications" title="A notification that does something">
+    <p>
+      Each finished capture shows a notification: click it to open the image, or
+      the link if it was uploaded. Its button fits what happened:
+      <strong>Show in Files</strong> for a saved image,
+      <strong>Copy Link</strong> for an upload, <strong>Retry</strong> for one
+      that failed.
+    </p>
+    <p>
+      The buttons keep working after Tidepool has exited: clicking one starts it
+      again through D-Bus activation.
+    </p>
+    <Fragment slot="media">
+      <Screenshot
+        src={notification}
+        sizes="433px"
+        class="mx-auto max-w-[433px]"
+        alt="A GNOME notification from Tidepool reading Screenshot uploaded, with a thumbnail, the upload's link and a Copy Link button."
+        caption="An upload's notification."
+      />
+    </Fragment>
+  </Feature>
+
+  <Feature eyebrow="Settings" title="Settings in a file you can edit" reverse>
+    <p>
+      Every setting lives in one TOML file, and Preferences is a window onto it.
+      It keeps the file's comments and layout, and picks up changes made to the
+      file while it's open, so editing it by hand and using the window never
+      fight.
+    </p>
+    <p>
+      Captures are named from a template, like
+      <code class={inlineCode}>{"Tidepool_{date}_{time}"}</code>, with a preview
+      of the next name as you type, and saved as PNG, JPEG or WebP.
+    </p>
+    <Fragment slot="media">
+      <Screenshot
+        src={preferences}
+        sizes={beside}
+        alt="Preferences' General page: the save folder, the file name template with a preview of the next capture's name above it, the PNG format, and switches for confirming region selections and for notifications."
+        caption="The general settings, with the next capture's file name."
+      />
+    </Fragment>
+  </Feature>
+
+  <Feature eyebrow="Command line" title="Scriptable from a terminal">
+    <p>
+      The app is also its own CLI. A command hands its request to the running
+      instance over D-Bus, starting it if it isn't running, prints the saved
+      path or the link, and exits with a status that says how it went, so a
+      script can use the link directly.
+    </p>
+    <p>
+      Uploaders can be set up from here too: importing a ShareX uploader moves
+      any secrets in it into the keyring.
+    </p>
+    <Fragment slot="media">
+      <CodeBlock
+        lines={terminal}
+        label="A terminal session using Tidepool's commands"
+        caption="A capture after a three-second delay, a workflow run, and an uploader imported."
+      />
+    </Fragment>
+  </Feature>
+
+  <section class="mt-10 border-y border-band-edge bg-band text-band-body">
+    <div class="mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-24">
+      <p class="text-sm font-medium uppercase tracking-widest text-highlight">
+        Architecture
+      </p>
+      <h2 class="mt-1 text-3xl font-bold text-band-heading md:text-4xl">
+        How it's built
+      </h2>
+      <p class="mt-5 max-w-3xl text-lg leading-relaxed">
+        Tidepool is a Rust workspace of three crates: the GTK app, which is also
+        the CLI, the capture backends, and a core of workflows, configuration,
+        history and uploads with no GTK dependency, so it builds and tests
+        quickly on its own. One instance runs in the background, and everything
+        that starts a workflow reaches it.
+      </p>
+
+      <div class="mt-12">
+        <ArchitectureDiagram />
+      </div>
+
+      <div class="mt-14 grid gap-6 md:grid-cols-2">
+        {decisions.map(({ title, body }) => <div
+          class="rounded-xl border border-band-heading/10 bg-band-heading/5 p-6"
+        >
+          <h3 class="text-xl font-semibold text-band-heading">{title}</h3>
+          <p class="mt-3 leading-relaxed">{body}</p>
+        </div>)}
+      </div>
+
+      <div class="mt-16 grid items-start gap-12 lg:grid-cols-12">
+        <div class="min-w-0 lg:col-span-5">
+          <h3 class="text-2xl font-semibold text-band-heading">Stack</h3>
+          <dl
+            class="mt-6 divide-y divide-band-heading/10 border-y border-band-heading/10"
+          >
+            {stack.map(({ layer, tech }) => <div
+              class="grid grid-cols-3 gap-4 py-3"
+            >
+              <dt class="font-medium text-highlight">{layer}</dt>
+              <dd class="col-span-2">{tech}</dd>
+            </div>)}
+          </dl>
+        </div>
+        <div class="min-w-0 lg:col-span-7">
+          <CodeBlock
+            lines={config}
+            label="Part of Tidepool's config.toml"
+            caption="Part of a config.toml. Preferences edits the same file, and keeps its comments."
+            class="[&_figcaption]:text-band-body"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-24">
+    <p class="text-sm font-medium uppercase tracking-widest text-accent">
+      Practice
+    </p>
+    <h2 class="mt-1 text-3xl font-bold text-heading md:text-4xl">
+      How it's made
+    </h2>
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {practices.map(({ title, body, link }) => <div
+        class="flex flex-col rounded-xl border border-line bg-card p-6"
+      >
+        <h3 class="text-xl font-semibold text-heading">{title}</h3>
+        <p class="mt-3 leading-relaxed">{body}</p>
+        {link && <a
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-auto pt-4 font-semibold text-accent hover:text-heading"
+        >
+          {link.text} <span aria-hidden="true">&rarr;</span>
+        </a>}
+      </div>)}
+    </div>
+  </section>
+</ProjectLayout>

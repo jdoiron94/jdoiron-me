@@ -21,14 +21,16 @@ Dependencies are managed with [pnpm](https://pnpm.io). `pnpm-workspace.yaml` set
 ```text
 src/
 ├── assets/projects/<slug>/   screenshots, optimized at build time
-├── components/               Nav, Footer, ProjectCard, Screenshot, Feature, Tags
+├── components/               Nav, Footer, ProjectCard, Screenshot, Feature, CodeBlock, Tags
+│   └── <slug>/               a project's own, such as its architecture diagram
 ├── data/projects.ts          every project, in the order the home page lists them
 ├── layouts/
 │   ├── Layout.astro          the page shell: nav, footer, title and description
 │   └── ProjectLayout.astro   a project's page: header, cover screenshot, links back
 ├── pages/
 │   ├── index.astro           the intro and the list of projects
-│   └── myli.astro            myli's page, at /myli
+│   ├── myli.astro            myli's page, at /myli
+│   └── tidepool.astro        Tidepool's page, at /tidepool
 └── styles/colors.css         the colors, named by what they're for, in light and dark
 ```
 
@@ -36,6 +38,6 @@ src/
 
 1. Put its screenshots in `src/assets/projects/<slug>/`.
 2. Add it to `projects` in `src/data/projects.ts`, with a cover screenshot and its alt text. The home page lists it from there.
-3. Write `src/pages/<slug>.astro`, wrapped in `<ProjectLayout slug="<slug>">`, which adds the header and cover. `Feature` lays out a section of text beside its screenshots, and `Screenshot` serves an image at the sizes it's shown at and links to the full-size original.
+3. Write `src/pages/<slug>.astro`, wrapped in `<ProjectLayout slug="<slug>">`, which adds the header and cover. `Feature` lays out a section of text beside its screenshots, and `Screenshot` serves an image at the sizes it's shown at and links to the full-size original. `CodeBlock` shows a few lines of code or a terminal session.
 
 Screenshots are PNGs in the repository. Astro turns them into WebP at the widths each page needs when it builds, so they can be captured at full size. `Screenshot` takes a `dark` image too, shown when the visitor's system is in dark mode.

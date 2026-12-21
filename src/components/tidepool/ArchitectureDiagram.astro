@@ -1,0 +1,131 @@
+---
+/**
+ * How a Tidepool workflow runs, from what starts it to what it does with the capture. Drawn for a
+ * dark background, like myli's: the "How it's built" section of its page.
+ */
+const W = 160
+const H = 56
+const nodes = [
+  { x: 10, y: 10, title: "Hotkeys", sub: "GlobalShortcuts portal" },
+  { x: 10, y: 80, title: "Top-bar menu", sub: "StatusNotifierItem" },
+  { x: 10, y: 150, title: "CLI", sub: "tidepool run …" },
+  {
+    x: 420,
+    y: 80,
+    title: "Tidepool",
+    sub: "one running instance",
+    accent: true,
+  },
+  { x: 830, y: 10, title: "Screenshot portal", sub: "screens and regions" },
+  { x: 830, y: 150, title: "ScreenCast portal", sub: "windows, via PipeWire" },
+  { x: 10, y: 296, title: "Save folder", sub: "PNG, JPEG or WebP" },
+  { x: 215, y: 296, title: "Uploaders", sub: "HTTP and S3, in order" },
+  { x: 420, y: 296, title: "Clipboard", sub: "own Wayland source" },
+  { x: 625, y: 296, title: "Notification", sub: "opens image or link" },
+  { x: 830, y: 296, title: "History", sub: "SQLite, with thumbnails" },
+]
+const edges = [
+  { d: "M172,38 H296 V96 H416" },
+  { d: "M172,108 H416" },
+  { d: "M172,178 H296 V120 H416", label: { x: 234, y: 170, text: "D-Bus" } },
+  {
+    d: "M582,96 H704 V38 H826",
+    label: { x: 643, y: 88, text: "capture" },
+  },
+  { d: "M582,120 H704 V178 H826" },
+  {
+    d: "M500,138 V250",
+    arrow: false,
+    label: { x: 510, y: 205, text: "workflow steps", anchor: "start" },
+  },
+  { d: "M90,250 H910", arrow: false },
+  ...[90, 295, 500, 705, 910].map((x) => ({ d: `M${x},250 V292` })),
+]
+---
+
+<div class="overflow-x-auto">
+  <svg
+    viewBox="0 0 1000 356"
+    class="h-auto w-full min-w-[720px] text-band-body"
+    role="img"
+    aria-labelledby="tidepool-arch-title tidepool-arch-desc"
+  >
+    <title id="tidepool-arch-title">How a Tidepool workflow runs</title>
+    <desc id="tidepool-arch-desc">
+      A hotkey through the GlobalShortcuts portal, the menu of Tidepool's icon
+      in the top bar, or the CLI over D-Bus asks the one running Tidepool to run
+      a workflow. Tidepool captures through the Screenshot portal, or through
+      the ScreenCast portal and PipeWire for a window. Then it runs the
+      workflow's steps: it saves the image, uploads it through the uploaders in
+      order, copies the image or its link through its own Wayland clipboard
+      source, shows a notification, and records the capture in its SQLite
+      history.
+    </desc>
+    <defs>
+      <marker
+        id="tidepool-arch-arrow"
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="7"
+        markerHeight="7"
+        orient="auto-start-reverse"
+      >
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+
+    {edges.map(({ d, arrow = true, label }) => <g>
+      <path
+        d={d}
+        fill="none"
+        stroke-width="1.5"
+        marker-end={arrow ? "url(#tidepool-arch-arrow)" : undefined}
+        class="stroke-current"
+      />
+      {label && <text
+        x={label.x}
+        y={label.y}
+        text-anchor={label.anchor ?? "middle"}
+        font-size="12"
+        class="fill-current"
+      >
+        {label.text}
+      </text>}
+    </g>)}
+
+    {nodes.map(({ x, y, title, sub, accent }) => <g>
+      <rect
+        x={x}
+        y={y}
+        width={W}
+        height={H}
+        rx="10"
+        stroke-width={accent ? 2 : 1}
+        class:list={[
+          "fill-band-heading/5",
+          accent ? "stroke-highlight" : "stroke-band-body/40",
+        ]}
+      />
+      <text
+        x={x + W / 2}
+        y={y + 24}
+        text-anchor="middle"
+        font-size="15"
+        font-weight="600"
+        class="fill-band-heading"
+      >
+        {title}
+      </text>
+      <text
+        x={x + W / 2}
+        y={y + 43}
+        text-anchor="middle"
+        font-size="12"
+        class:list={[accent ? "fill-highlight" : "fill-band-body"]}
+      >
+        {sub}
+      </text>
+    </g>)}
+  </svg>
+</div>
